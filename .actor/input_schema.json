@@ -1,0 +1,57 @@
+{
+  "title": "Shopify Store & Product Catalog Intelligence Extractor Input",
+  "description": "Provide up to 50 Shopify store URLs to extract live product catalogs, price distribution statistics (min, max, average), in-stock vs out-of-stock counts, vendors, product types, contact emails, and social media profiles without running heavy headless browsers.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs (max 50)",
+      "type": "array",
+      "description": "List of Shopify store URLs or bare domains to analyze (up to 50 stores per run). Example: `https://www.allbirds.com` or `shop.hodinkee.com`.",
+      "editor": "stringList",
+      "maxItems": 50,
+      "prefill": [
+        "https://www.allbirds.com",
+        "https://shop.hodinkee.com"
+      ],
+      "default": []
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store",
+      "type": "integer",
+      "description": "Maximum number of products to fetch per Shopify store via paginated `/products.json` requests (1–1000, default 50).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 50
+    },
+    "includeContactInfo": {
+      "title": "Include Store Contact & Social Info",
+      "type": "boolean",
+      "description": "When enabled (default), inspects the storefront homepage (and contact page fallback if needed) to extract verified business emails and social media profiles.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "HTTP Request Timeout (ms)",
+      "type": "integer",
+      "description": "Maximum milliseconds to wait for each HTTP request before timing out (1000–60000 ms, default 15000).",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 60000,
+      "default": 15000
+    },
+    "concurrency": {
+      "title": "Max Concurrent Stores",
+      "type": "integer",
+      "description": "Number of Shopify stores processed concurrently (1–10, default 3).",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+    }
+  },
+  "required": [
+    "storeUrls"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "vektor-shopify-store-intel",
+  "version": "0.1.0",
+  "description": "Ultra-fast browserless Apify Actor for Shopify store intelligence, full product catalog pricing, stock availability, vendor analytics, and contact extraction using native fetch + Cheerio.",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run-live-test.mjs",
+    "test:live": "node test/run-live-test.mjs",
+    "validate:schemas": "node test/validate-schemas.mjs"
+  },
+  "keywords": [
+    "apify",
+    "apify-actor",
+    "shopify",
+    "shopify-scraper",
+    "ecommerce",
+    "product-catalog",
+    "price-monitoring",
+    "competitor-intelligence",
+    "dropshipping",
+    "cheerio"
+  ],
+  "author": "VektorZero Labs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "vektor-shopify-store-intel",
+  "title": "Shopify Store & Product Catalog Intelligence Extractor",
+  "description": "Ultra-fast, browserless Shopify Store & Product Catalog Intelligence Extractor built on native fetch + Cheerio. Queries public Shopify catalog endpoints with automatic pagination and parses storefront HTML to deliver live pricing stats (min/max/avg), stock availability counts, vendors, product types, contact emails, and social profiles at a fraction of headless-browser compute costs.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

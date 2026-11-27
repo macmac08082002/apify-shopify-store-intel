@@ -1,0 +1,196 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "storeUrl": {
+        "type": "string",
+        "description": "Normalized Shopify store origin URL."
+      },
+      "isShopify": {
+        "type": "boolean",
+        "description": "Whether the target store was verified as running on Shopify."
+      },
+      "httpStatus": {
+        "type": ["integer", "null"],
+        "description": "HTTP status code returned by the store catalog endpoint or homepage."
+      },
+      "responseTimeMs": {
+        "type": "integer",
+        "description": "Total extraction duration for this store in milliseconds."
+      },
+      "storeTitle": {
+        "type": ["string", "null"],
+        "description": "Storefront title extracted from homepage HTML metadata."
+      },
+      "currency": {
+        "type": ["string", "null"],
+        "description": "Active store ISO-4217 currency code (e.g. USD, EUR, GBP) detected from live Shopify storefront signals."
+      },
+      "productCountFetched": {
+        "type": "integer",
+        "description": "Number of live products retrieved from `/products.json`."
+      },
+      "minPrice": {
+        "type": ["number", "null"],
+        "description": "Lowest numeric product price across the fetched catalog."
+      },
+      "maxPrice": {
+        "type": ["number", "null"],
+        "description": "Highest numeric product price across the fetched catalog."
+      },
+      "avgPrice": {
+        "type": ["number", "null"],
+        "description": "Average numeric product price across the fetched catalog (rounded to 2 decimals)."
+      },
+      "inStockCount": {
+        "type": "integer",
+        "description": "Count of fetched products with at least one variant available in stock."
+      },
+      "outOfStockCount": {
+        "type": "integer",
+        "description": "Count of fetched products with all variants currently out of stock."
+      },
+      "vendors": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Deduplicated list of brand/vendor names found in the fetched catalog."
+      },
+      "productTypes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Deduplicated list of Shopify product types/categories found in the fetched catalog."
+      },
+      "emails": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Deduplicated, asset-filtered business email addresses discovered on the storefront."
+      },
+      "socialLinks": {
+        "type": "object",
+        "description": "Detected brand social media profile URLs keyed by platform.",
+        "properties": {
+          "instagram": { "type": ["string", "null"] },
+          "facebook": { "type": ["string", "null"] },
+          "twitter": { "type": ["string", "null"] },
+          "tiktok": { "type": ["string", "null"] },
+          "youtube": { "type": ["string", "null"] },
+          "pinterest": { "type": ["string", "null"] },
+          "linkedin": { "type": ["string", "null"] }
+        }
+      },
+      "products": {
+        "type": "array",
+        "description": "Structured array of live Shopify catalog products.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": ["integer", "string"] },
+            "title": { "type": "string" },
+            "handle": { "type": "string" },
+            "productUrl": { "type": "string" },
+            "vendor": { "type": ["string", "null"] },
+            "productType": { "type": ["string", "null"] },
+            "price": { "type": ["number", "null"] },
+            "compareAtPrice": { "type": ["number", "null"] },
+            "available": { "type": "boolean" },
+            "variantsCount": { "type": "integer" },
+            "imageUrl": { "type": ["string", "null"] },
+            "publishedAt": { "type": ["string", "null"] }
+          }
+        }
+      },
+      "error": {
+        "type": ["string", "null"],
+        "description": "Error message if the store could not be reached or parsed."
+      },
+      "extractedAt": {
+        "type": "string",
+        "description": "ISO-8601 UTC timestamp when extraction completed."
+      }
+    },
+    "required": [
+      "storeUrl",
+      "isShopify",
+      "httpStatus",
+      "storeTitle",
+      "currency",
+      "productCountFetched",
+      "minPrice",
+      "maxPrice",
+      "avgPrice",
+      "inStockCount",
+      "outOfStockCount",
+      "vendors",
+      "productTypes",
+      "emails",
+      "socialLinks",
+      "products",
+      "extractedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Shopify Store Catalog & Pricing Overview",
+      "transformation": {
+        "fields": [
+          "storeUrl",
+          "isShopify",
+          "httpStatus",
+          "storeTitle",
+          "currency",
+          "productCountFetched",
+          "minPrice",
+          "maxPrice",
+          "avgPrice",
+          "inStockCount",
+          "outOfStockCount",
+          "extractedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeUrl": { "label": "Store URL", "format": "link" },
+          "isShopify": { "label": "Shopify?", "format": "boolean" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "storeTitle": { "label": "Store Title", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "productCountFetched": { "label": "Products", "format": "number" },
+          "minPrice": { "label": "Min Price", "format": "number" },
+          "maxPrice": { "label": "Max Price", "format": "number" },
+          "avgPrice": { "label": "Avg Price", "format": "number" },
+          "inStockCount": { "label": "In Stock", "format": "number" },
+          "outOfStockCount": { "label": "Out of Stock", "format": "number" },
+          "extractedAt": { "label": "Extracted At", "format": "date" }
+        }
+      }
+    },
+    "contacts": {
+      "title": "Store Contacts, Vendors & Social Profiles",
+      "transformation": {
+        "fields": [
+          "storeUrl",
+          "storeTitle",
+          "vendors",
+          "productTypes",
+          "emails",
+          "socialLinks",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeUrl": { "label": "Store URL", "format": "link" },
+          "storeTitle": { "label": "Store Title", "format": "text" },
+          "vendors": { "label": "Vendors", "format": "array" },
+          "productTypes": { "label": "Product Types", "format": "array" },
+          "emails": { "label": "Emails", "format": "array" },
+          "socialLinks": { "label": "Social Profiles", "format": "object" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}
